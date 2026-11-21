@@ -155,6 +155,10 @@ Approving a claim marks its item resolved and rejects other pending claims on it
 
 Render's free plan puts services to sleep when idle, so the first request after a pause can take a few seconds.
 
+### Static-only preview
+
+If you publish only the `public/` folder as a Render Static Site (publish directory `public`, no build command), the home and browse pages automatically fall back to `public/seed/seed_data.json` when `/api/items` is unavailable. Accounts, reporting and claims are disabled in that mode. Add `?static=1` to any page URL to force this mode even when a backend exists.
+
 ## Suggested Postman test cases
 
 Run these in order, storing `token` from the login response as a collection variable and using `{{token}}` in the Authorization header.

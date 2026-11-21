@@ -136,7 +136,17 @@ async function request(path, { method = 'GET', body, headers = {} } = {}) {
       body: payload
     });
   } catch {
+    if (method === 'GET' && path.startsWith('/items')) return staticRequest(path);
     throw new ApiError(0, 'NETWORK_ERROR', 'Cannot reach the server. Please try again.');
+  }
+
+  const contentType = response.headers.get('content-type') || '';
+  if (
+    method === 'GET' &&
+    path.startsWith('/items') &&
+    (response.status === 404 || contentType.includes('text/html'))
+  ) {
+    return staticRequest(path);
   }
 
   let data = {};
