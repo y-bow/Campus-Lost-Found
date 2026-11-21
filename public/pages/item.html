@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="../" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Item detail | Sai University Lost and Found</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/pages/item.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <div id="session-banner" class="session-banner" hidden></div>
+
+    <main class="shell shell--narrow page-main">
+      <p><a href="pages/browse.html" class="back-link">&larr; Back to browse</a></p>
+      <p class="section-label">Item report</p>
+      <div id="item-message" class="message" hidden></div>
+      <div id="item-loading" class="state state--loading">Loading item...</div>
+      <div id="item-detail"></div>
+
+      <section id="claim-section" class="card section" hidden aria-labelledby="claim-heading">
+        <h2 id="claim-heading">Claim this item</h2>
+        <p class="muted" id="claim-intro">
+          Tell the person who reported it how you know the item is yours. Keep it specific.
+        </p>
+        <form id="claim-form" novalidate>
+          <div class="field">
+            <label for="claim-message">Your message or proof</label>
+            <textarea id="claim-message" name="message" rows="5" maxlength="1000"></textarea>
+            <p class="field-error" data-error-for="message" hidden></p>
+          </div>
+          <div id="claim-message-box" class="message" hidden></div>
+          <button class="button button--primary" type="submit">Submit claim</button>
+        </form>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

@@ -1,0 +1,198 @@
+{
+  "found": [
+    {
+      "title": "80 Rupees",
+      "category": "other",
+      "description": "Found at the AB2 entrance.",
+      "location": "AB2 entrance",
+      "imageUrl": "/seed/found/found_80rupees.jpeg",
+      "daysAgo": 1
+    },
+    {
+      "title": "100 Rupees",
+      "category": "other",
+      "description": "Found at the AB2 entrance.",
+      "location": "AB2 entrance",
+      "imageUrl": "/seed/found/found_100rupees.jpeg",
+      "daysAgo": 1
+    },
+    {
+      "title": "Ambrane Charger and Realme Buds",
+      "category": "electronics",
+      "description": "Found at AB2 202. Collect from the reception.",
+      "location": "AB2 202",
+      "imageUrl": "/seed/found/found_ambranechargerandrealmebuds.jpeg",
+      "daysAgo": 2
+    },
+    {
+      "title": "Black Umbrella",
+      "category": "accessories",
+      "description": "Found at AB2 206. Collect from the reception.",
+      "location": "AB2 206",
+      "imageUrl": "/seed/found/found_blackumbrella.jpeg",
+      "daysAgo": 2
+    },
+    {
+      "title": "Circuit Board",
+      "category": "electronics",
+      "description": "Found at AB2 202.",
+      "location": "AB2 202",
+      "imageUrl": "/seed/found/found_circuitboard.jpeg",
+      "daysAgo": 3
+    },
+    {
+      "title": "Hair Clip",
+      "category": "accessories",
+      "description": "Found at AB2. Collect from the reception.",
+      "location": "Reception",
+      "imageUrl": "/seed/found/found_hairclip.jpeg",
+      "daysAgo": 3
+    },
+    {
+      "title": "Key with Statue Keychain",
+      "category": "keys",
+      "description": "Found in front of AB2 202.",
+      "location": "Front of AB2 202",
+      "imageUrl": "/seed/found/found_keywithstatuekeychain.jpeg",
+      "daysAgo": 4
+    },
+    {
+      "title": "LOQ Laptop",
+      "category": "electronics",
+      "description": "Found at the AB2 cafeteria. Collect from the reception.",
+      "location": "AB2 cafeteria",
+      "imageUrl": "/seed/found/found_loqlaptop.jpeg",
+      "daysAgo": 4
+    },
+    {
+      "title": "OnePlus Black Earbuds",
+      "category": "electronics",
+      "description": "Found at AB2 210.",
+      "location": "AB2 210",
+      "imageUrl": "/seed/found/found_oneplusblackearbuds.jpeg",
+      "daysAgo": 5
+    },
+    {
+      "title": "Spectacles",
+      "category": "accessories",
+      "description": "Found on the AB1 chairs.",
+      "location": "AB1 chairs",
+      "imageUrl": "/seed/found/found_spectacles.jpeg",
+      "daysAgo": 5
+    },
+    {
+      "title": "Thin Frame Spectacles",
+      "category": "accessories",
+      "description": "Found at AB2 207.",
+      "location": "AB2 207",
+      "imageUrl": "/seed/found/found_thinframespectacles.jpeg",
+      "daysAgo": 6
+    },
+    {
+      "title": "White Earbuds",
+      "category": "electronics",
+      "description": "Found at AB2 207. Collect from the reception.",
+      "location": "AB2 207",
+      "imageUrl": "/seed/found/found_whiteearbuds.jpeg",
+      "daysAgo": 6
+    }
+  ],
+  "lost": [
+    {
+      "title": "80W Adapter",
+      "category": "electronics",
+      "description": "Lost at AB2 202. Contact: Teja, 8096200273.",
+      "location": "AB2 202",
+      "imageUrl": "/seed/lost/lost_80wadapter.jpeg",
+      "daysAgo": 1
+    },
+    {
+      "title": "Black and White Spectacles",
+      "category": "accessories",
+      "description": "Lost. Contact: Gowtham.",
+      "location": "Unknown",
+      "imageUrl": "/seed/lost/lost_black&whitespectacles.jpeg",
+      "daysAgo": 2
+    },
+    {
+      "title": "Black Samsung Adapter",
+      "category": "electronics",
+      "description": "Lost near the reception area. Contact: Jishnu Teja, +91 95155 26661.",
+      "location": "Near reception area",
+      "imageUrl": "/seed/lost/lost_blacksamsungadapter.jpeg",
+      "daysAgo": 2
+    },
+    {
+      "title": "Boultea Earbuds",
+      "category": "electronics",
+      "description": "Lost in AB2. Contact: Athavan, 8344444849.",
+      "location": "AB2",
+      "imageUrl": "/seed/lost/lost_boultearbuds.jpeg",
+      "daysAgo": 3
+    },
+    {
+      "title": "Dell Laptop Charger",
+      "category": "electronics",
+      "description": "Lost at AB1 101. Contact: Gowthami.",
+      "location": "AB1 101",
+      "imageUrl": "/seed/lost/lost_delllaptopcharger.jpeg",
+      "daysAgo": 3
+    },
+    {
+      "title": "HP Bag",
+      "category": "accessories",
+      "description": "Lost near the AB2 chairs. Contact: Naveen, 9177024747.",
+      "location": "AB2 chairs",
+      "imageUrl": "/seed/lost/lost_hpbag.jpeg",
+      "daysAgo": 4
+    },
+    {
+      "title": "HP Bag with Stuff",
+      "category": "accessories",
+      "description": "Lost at AB2 205. Contact: Deepak.",
+      "location": "AB2 205",
+      "imageUrl": "/seed/lost/lost_hpbagwithstuff.jpeg",
+      "daysAgo": 4
+    },
+    {
+      "title": "OnePlus Black Buds",
+      "category": "electronics",
+      "description": "Lost. Contact: Narendhran, 9940421259.",
+      "location": "Unknown",
+      "imageUrl": "/seed/lost/lost_oneplusblackbuds2.jpeg",
+      "daysAgo": 5
+    },
+    {
+      "title": "Ptron Black Buds",
+      "category": "electronics",
+      "description": "Lost in AB1. Contact: Poojashree.",
+      "location": "AB1",
+      "imageUrl": "/seed/lost/lost_ptronblackbuds.jpeg",
+      "daysAgo": 5
+    },
+    {
+      "title": "Victus Laptop",
+      "category": "electronics",
+      "description": "Lost in the AB1 Lab. Contact: P Lakshmi Prassana, +91 93477 41934.",
+      "location": "AB1 Lab",
+      "imageUrl": "/seed/lost/lost_victuslaptop.jpeg",
+      "daysAgo": 6
+    },
+    {
+      "title": "Wildcraft Blue Bag",
+      "category": "accessories",
+      "description": "Photo only. Further details were not provided.",
+      "location": "Unknown",
+      "imageUrl": "/seed/lost/lost_wildcraftbluebag.jpeg",
+      "daysAgo": 6
+    },
+    {
+      "title": "iPhone Charger",
+      "category": "electronics",
+      "description": "Photo only. Further details were not provided.",
+      "location": "Unknown",
+      "imageUrl": "/seed/lost/lost_iphonecharger.jpeg",
+      "daysAgo": 7
+    }
+  ]
+}

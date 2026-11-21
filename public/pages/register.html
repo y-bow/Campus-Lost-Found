@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="../" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register | Sai University Lost and Found</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/pages/register.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <div id="session-banner" class="session-banner" hidden></div>
+
+    <main class="shell shell--form page-main">
+      <div class="auth-card card">
+        <p class="section-label">Join the board</p>
+        <h1>Create an account</h1>
+        <p class="muted">You can report items and claim things you have lost.</p>
+
+        <form id="register-form" novalidate>
+          <div class="field">
+            <label for="register-name">Full name</label>
+            <input id="register-name" name="name" type="text" autocomplete="name" required />
+            <p class="field-error" data-error-for="name" hidden></p>
+          </div>
+          <div class="field">
+            <label for="register-email">Email</label>
+            <input id="register-email" name="email" type="email" autocomplete="email" required />
+            <p class="field-error" data-error-for="email" hidden></p>
+          </div>
+          <div class="field">
+            <label for="register-password">Password</label>
+            <input id="register-password" name="password" type="password" autocomplete="new-password" required minlength="8" />
+            <p class="hint" id="password-hint">At least 8 characters.</p>
+            <p class="field-error" data-error-for="password" hidden></p>
+          </div>
+          <div id="register-message" class="message" hidden></div>
+          <button class="button button--primary button--full" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-card__footer">Already registered? <a href="pages/login.html">Log in here</a>.</p>
+      </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

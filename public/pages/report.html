@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="../" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Report an item | Sai University Lost and Found</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/pages/report.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <div id="session-banner" class="session-banner" hidden></div>
+
+    <main class="shell shell--narrow page-main">
+      <div class="page-heading">
+        <p class="section-label">New report</p>
+        <h1 id="report-heading">Report a lost or found item</h1>
+        <p>Give enough detail for someone to recognise the item without sharing private information.</p>
+      </div>
+
+      <div id="report-message" class="message" hidden></div>
+      <div id="report-loading" class="state state--loading" hidden>Loading your report...</div>
+
+      <form id="report-form" class="card form-card" novalidate>
+        <fieldset class="field">
+          <legend>Is this item lost or found?</legend>
+          <div class="choice-row">
+            <label class="choice">
+              <input type="radio" name="type" value="lost" checked />
+              <span>I lost this item</span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="type" value="found" />
+              <span>I found this item</span>
+            </label>
+          </div>
+          <p class="field-error" data-error-for="type" hidden></p>
+        </fieldset>
+
+        <div class="field">
+          <label for="report-title">Title</label>
+          <input id="report-title" name="title" type="text" maxlength="120" placeholder="e.g. Black backpack with laptop" />
+          <p class="field-error" data-error-for="title" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="report-category">Category</label>
+          <select id="report-category" name="category"><option value="">Choose a category</option></select>
+          <p class="field-error" data-error-for="category" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="report-description">Description</label>
+          <textarea id="report-description" name="description" rows="5" maxlength="2000"></textarea>
+          <p class="hint">Describe colours, marks, contents or anything distinctive.</p>
+          <p class="field-error" data-error-for="description" hidden></p>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="report-location">Location</label>
+            <input id="report-location" name="location" type="text" maxlength="120" placeholder="e.g. Library" />
+            <p class="field-error" data-error-for="location" hidden></p>
+          </div>
+          <div class="field">
+            <label for="report-date">Date</label>
+            <input id="report-date" name="date" type="date" />
+            <p class="field-error" data-error-for="date" hidden></p>
+          </div>
+        </div>
+
+        <section id="duplicate-panel" class="duplicate-panel" aria-labelledby="duplicate-heading" hidden>
+          <div class="duplicate-panel__head">
+            <h2 id="duplicate-heading">Possible existing reports</h2>
+            <span class="muted">Non-blocking check</span>
+          </div>
+          <p class="muted">These look similar to what you are describing. Have a look before you publish.</p>
+          <div id="duplicate-results" aria-live="polite"></div>
+        </section>
+
+        <div class="field">
+          <label for="report-image">Photo (optional)</label>
+          <input id="report-image" name="image" type="file" accept="image/jpeg,image/png,image/webp" />
+          <p class="hint">JPG, PNG or WEBP, up to 5 MB.</p>
+          <p class="field-error" data-error-for="image" hidden></p>
+        </div>
+
+        <div class="form-actions">
+          <button class="button button--primary" type="submit" id="report-submit">Publish report</button>
+          <a class="button button--quiet" href="pages/dashboard.html">Cancel</a>
+        </div>
+      </form>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

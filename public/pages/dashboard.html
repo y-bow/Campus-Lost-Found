@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="../" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My dashboard | Sai University Lost and Found</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/pages/dashboard.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <div id="session-banner" class="session-banner" hidden></div>
+
+    <main class="shell page-main">
+      <div class="page-heading page-heading--row">
+        <div>
+          <p class="section-label">Your space</p>
+          <h1 id="dashboard-heading">My dashboard</h1>
+          <p>Manage your reports and decide on claims for items you reported.</p>
+        </div>
+        <a class="button button--primary" href="pages/report.html">Report an item</a>
+      </div>
+
+      <div id="dashboard-message" class="message" hidden></div>
+
+      <section class="section" aria-labelledby="listings-heading">
+        <div class="section__heading">
+          <h2 id="listings-heading">My listings</h2>
+        </div>
+        <div id="listings-container" aria-live="polite"></div>
+      </section>
+
+      <section class="section" aria-labelledby="incoming-heading">
+        <div class="section__heading">
+          <h2 id="incoming-heading">Claims on your items</h2>
+          <p class="muted">Approve one claim to mark the item resolved. Other pending claims are rejected automatically.</p>
+        </div>
+        <div id="incoming-container" aria-live="polite"></div>
+      </section>
+
+      <section class="section" aria-labelledby="my-claims-heading">
+        <div class="section__heading">
+          <h2 id="my-claims-heading">My claims</h2>
+        </div>
+        <div id="my-claims-container" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

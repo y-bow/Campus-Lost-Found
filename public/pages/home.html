@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="../" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Campus Lost and Found | Sai University</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/pages/home.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <div id="session-banner" class="session-banner" hidden></div>
+
+    <main>
+      <section class="band band--hero">
+        <div class="shell hero">
+          <div class="hero__copy">
+            <p class="section-label">Campus service</p>
+            <h1>Lost and Found</h1>
+            <p class="hero__lead">
+              A shared noticeboard for the Sai University community. Search recent reports,
+              describe what you have lost, or let someone know you have found it.
+            </p>
+
+            <form id="home-search" class="search-form" novalidate>
+              <div class="field field--wide">
+                <label for="home-q">Search reports</label>
+                <input id="home-q" name="q" type="search" placeholder="Title or description" />
+              </div>
+              <div class="field">
+                <label for="home-category">Category</label>
+                <select id="home-category" name="category">
+                  <option value="">All categories</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="home-type">Type</label>
+                <select id="home-type" name="type">
+                  <option value="">Lost and found</option>
+                  <option value="lost">Lost</option>
+                  <option value="found">Found</option>
+                </select>
+              </div>
+              <div class="field field--actions">
+                <button class="button button--primary" type="submit">Search reports</button>
+                <button class="button button--quiet" type="button" data-action="clear">Clear</button>
+              </div>
+            </form>
+
+            <p class="hero__link"><a id="browse-link" href="pages/browse.html">Explore all reports</a></p>
+          </div>
+
+          <div class="hero__visual" role="img" aria-label="Sai University campus">
+            <img class="hero__photo" alt="" hidden />
+            <div class="hero__caption">
+              <span>Sai University</span>
+              <span>Chennai, Tamil Nadu</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--muted" aria-labelledby="categories-heading">
+        <div class="shell">
+          <div class="band__intro">
+            <p class="section-label">Browse by category</p>
+            <h2 id="categories-heading">Find the right section</h2>
+            <p>
+              Reports are grouped by the kind of item. Start with the category that fits,
+              then narrow by location or date on the search page.
+            </p>
+            <a class="explore-link" href="pages/browse.html">Explore <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <div class="category-grid">
+            <article class="category-tile">
+              <h3>Electronics</h3>
+              <p>Phones, laptops, chargers, earbuds and other devices.</p>
+              <a class="explore-link" href="pages/browse.html?category=electronics">Explore <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="category-tile">
+              <h3>Books</h3>
+              <p>Textbooks, notebooks, lab manuals and course material.</p>
+              <a class="explore-link" href="pages/browse.html?category=books">Explore <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="category-tile">
+              <h3>ID cards</h3>
+              <p>Student cards, library cards and identity documents.</p>
+              <a class="explore-link" href="pages/browse.html?category=id-cards">Explore <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="category-tile">
+              <h3>Keys</h3>
+              <p>Room keys, locker keys and key rings found around campus.</p>
+              <a class="explore-link" href="pages/browse.html?category=keys">Explore <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="category-tile">
+              <h3>Clothing</h3>
+              <p>Shirts, hoodies, jackets and other garments.</p>
+              <a class="explore-link" href="pages/browse.html?category=clothing">Explore <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="category-tile">
+              <h3>Bottles</h3>
+              <p>Water bottles, flasks and lunch containers.</p>
+              <a class="explore-link" href="pages/browse.html?category=bottles">Explore <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="category-tile">
+              <h3>Accessories</h3>
+              <p>Bags, wallets, watches, glasses and small personal items.</p>
+              <a class="explore-link" href="pages/browse.html?category=accessories">Explore <span aria-hidden="true">&rarr;</span></a>
+            </article>
+            <article class="category-tile">
+              <h3>Other</h3>
+              <p>Anything that does not fit the sections above.</p>
+              <a class="explore-link" href="pages/browse.html?category=other">Explore <span aria-hidden="true">&rarr;</span></a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="band" aria-labelledby="recent-heading">
+        <div class="shell">
+          <div class="band__intro">
+            <p class="section-label">Recently reported</p>
+            <h2 id="recent-heading">Latest items on the board</h2>
+            <p>
+              Each report carries the item, where it was seen and when. Open one to see the
+              full description and submit a claim if it is yours.
+            </p>
+            <a class="explore-link" href="pages/browse.html?sort=newest">Explore <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <p id="home-status" class="muted" aria-live="polite"></p>
+          <div id="home-grid" class="item-grid" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <section class="band band--locations" aria-labelledby="locations-heading">
+        <div class="shell">
+          <div class="band__intro">
+            <p class="section-label">Campus locations</p>
+            <h2 id="locations-heading">Search by place</h2>
+            <p>
+              Reports come in from across the campus. Choose a location to see what was
+              lost or found there.
+            </p>
+            <a class="explore-link" href="pages/browse.html">Explore <span aria-hidden="true">&rarr;</span></a>
+          </div>
+
+          <ul class="location-list">
+            <li><a href="pages/browse.html?location=Library">Library</a><span>Library building and reading halls</span></li>
+            <li><a href="pages/browse.html?location=Main%20Block">Main Block</a><span>Classrooms and faculty offices</span></li>
+            <li><a href="pages/browse.html?location=Hostel">Hostel</a><span>Residential blocks and common rooms</span></li>
+            <li><a href="pages/browse.html?location=Canteen">Canteen</a><span>Food court and seating areas</span></li>
+            <li><a href="pages/browse.html?location=Sports%20Ground">Sports Ground</a><span>Fields, track and changing rooms</span></li>
+            <li><a href="pages/browse.html?location=Admin%20Block">Admin Block</a><span>Administrative offices and counters</span></li>
+            <li><a href="pages/browse.html?location=Lecture%20Hall%20Complex">Lecture Hall Complex</a><span>Large lecture theatres</span></li>
+            <li><a href="pages/browse.html?location=Bus%20Stand">Bus Stand</a><span>Campus transport pickup point</span></li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="../" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Browse items | Sai University Lost and Found</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/pages/browse.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <div id="session-banner" class="session-banner" hidden></div>
+
+    <main class="shell page-main">
+      <div class="page-heading">
+        <p class="section-label">Search the board</p>
+        <h1>Browse items</h1>
+        <p>Filter by what was reported, where it happened and whether it is still open.</p>
+      </div>
+
+      <form id="browse-form" class="filter-form card" novalidate>
+        <div class="field field--wide">
+          <label for="browse-q">Keyword</label>
+          <input id="browse-q" name="q" type="search" placeholder="Title or description" />
+        </div>
+        <div class="field">
+          <label for="browse-category">Category</label>
+          <select id="browse-category" name="category"><option value="">All categories</option></select>
+        </div>
+        <div class="field">
+          <label for="browse-location">Location</label>
+          <input id="browse-location" name="location" type="search" placeholder="e.g. Library" />
+        </div>
+        <div class="field">
+          <label for="browse-type">Type</label>
+          <select id="browse-type" name="type">
+            <option value="">All</option>
+            <option value="lost">Lost</option>
+            <option value="found">Found</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="browse-status">Status</label>
+          <select id="browse-status" name="status">
+            <option value="">All</option>
+            <option value="open">Open</option>
+            <option value="resolved">Resolved</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="browse-sort">Sort by</label>
+          <select id="browse-sort" name="sort">
+            <option value="newest">Recently posted</option>
+            <option value="oldest">Oldest posted</option>
+            <option value="date_desc">Newest item date</option>
+            <option value="date_asc">Oldest item date</option>
+          </select>
+        </div>
+        <div class="field field--actions">
+          <button class="button button--primary" type="submit">Apply filters</button>
+          <button class="button button--quiet" type="button" data-action="clear">Reset</button>
+        </div>
+      </form>
+
+      <div class="section__heading results-heading">
+        <h2 id="results-count">Results</h2>
+        <p id="browse-status" class="muted" aria-live="polite"></p>
+      </div>
+
+      <div id="browse-grid" class="item-grid" aria-live="polite"></div>
+      <nav id="browse-pagination" class="pagination" aria-label="Results pages"></nav>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>

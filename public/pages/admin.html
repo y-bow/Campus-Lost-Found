@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <base href="../" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin dashboard | Sai University Lost and Found</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script type="module" src="js/pages/admin.js"></script>
+  </head>
+  <body>
+    <header id="site-header"></header>
+    <div id="session-banner" class="session-banner" hidden></div>
+
+    <main class="shell page-main">
+      <div class="page-heading">
+        <p class="section-label">Administration</p>
+        <h1>Admin dashboard</h1>
+        <p>Overview and management for listings, claims and accounts.</p>
+      </div>
+
+      <div id="admin-message" class="message" hidden></div>
+
+      <section class="section" aria-labelledby="stats-heading">
+        <div class="section__heading"><h2 id="stats-heading">Statistics</h2></div>
+        <div id="stats-container" aria-live="polite"></div>
+      </section>
+
+      <section class="section" aria-labelledby="admin-items-heading">
+        <div class="section__heading"><h2 id="admin-items-heading">All listings</h2></div>
+        <div id="admin-items-container" aria-live="polite"></div>
+      </section>
+
+      <section class="section" aria-labelledby="admin-claims-heading">
+        <div class="section__heading">
+          <h2 id="admin-claims-heading">All claims</h2>
+          <div class="inline-filter">
+            <label for="claim-filter">Status</label>
+            <select id="claim-filter">
+              <option value="">All</option>
+              <option value="pending">Pending</option>
+              <option value="approved">Approved</option>
+              <option value="rejected">Rejected</option>
+            </select>
+          </div>
+        </div>
+        <div id="admin-claims-container" aria-live="polite"></div>
+      </section>
+
+      <section class="section" aria-labelledby="admin-users-heading">
+        <div class="section__heading"><h2 id="admin-users-heading">Users</h2></div>
+        <div id="admin-users-container" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </body>
+</html>
