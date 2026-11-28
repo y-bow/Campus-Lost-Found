@@ -1,7 +1,17 @@
 import { cachedUser, logout } from './auth.js';
+import { applyTheme, currentTheme, initTheme } from './theme.js';
 import { escapeHtml } from './ui.js';
 
 let listening = false;
+
+initTheme();
+
+function themeToggle() {
+  return `
+    <div class="nav-dropdown__divider"></div>
+    <button class="nav-dropdown__button" type="button" data-action="theme" aria-pressed="false">Dark mode</button>
+  `;
+}
 
 function closeDropdowns() {
   document.querySelectorAll('.nav-dropdown[open]').forEach((dropdown) => {
@@ -23,6 +33,7 @@ function campusLinks(user) {
     return `
       <p class="nav-dropdown__note">Not signed in yet.</p>
       <a href="pages/login.html">Sign in or create account</a>
+      ${themeToggle()}
     `;
   }
 
@@ -32,6 +43,7 @@ function campusLinks(user) {
     <a href="pages/dashboard.html#my-claims-heading">My claims</a>
     ${user.role === 'admin' ? '<a href="pages/admin.html">Admin dashboard</a>' : ''}
     <button class="nav-dropdown__button" type="button" data-action="logout">Log out</button>
+    ${themeToggle()}
   `;
 }
 
@@ -119,6 +131,8 @@ export function renderLayout() {
       </div>
     `;
   }
+
+  applyTheme(currentTheme());
 
   if (!listening) {
     window.addEventListener('session:changed', renderLayout);
