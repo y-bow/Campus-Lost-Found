@@ -226,8 +226,6 @@ a:hover {
   border-bottom: 1px solid var(--line);
   color: var(--text-muted);
   font-size: 0.78rem;
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .nav-dropdown__button {
@@ -283,8 +281,7 @@ a:hover {
   border-bottom: 1px solid var(--line);
 }
 
-.band--hero,
-.band--page {
+.band--hero {
   background: var(--surface);
 }
 
@@ -319,12 +316,6 @@ a:hover {
 }
 
 /* Home hero */
-.hero {
-  display: grid;
-  gap: 2rem;
-  align-items: center;
-}
-
 .hero__lead {
   max-width: 38rem;
   color: var(--text-muted);
@@ -334,41 +325,6 @@ a:hover {
 .hero__link {
   margin-top: 1.5rem;
   font-size: 0.9rem;
-}
-
-.hero__visual {
-  position: relative;
-  min-height: 250px;
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  background: var(--brand-main);
-}
-
-.hero__visual::before {
-  content: "";
-  position: absolute;
-  inset: 12%;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  border-right: 0;
-  border-bottom: 0;
-}
-
-.hero__caption {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.25rem 1rem;
-  padding: 0.7rem 1rem;
-  background: rgba(22, 35, 46, 0.92);
-  color: #FFFFFF;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 /* Item grid */
@@ -468,6 +424,7 @@ a:hover {
   color: var(--success);
 }
 
+.badge--open,
 .badge--resolved {
   border-color: #C6D5D2;
   background: #E9F0F2;
@@ -484,10 +441,6 @@ a:hover {
 .page-main {
   padding-top: 2.5rem;
   padding-bottom: 4rem;
-}
-
-.shell--form.page-main {
-  padding-top: 3.5rem;
 }
 
 .page-heading {
@@ -564,6 +517,11 @@ a:hover {
 .search-form .field,
 .filter-form .field {
   margin-bottom: 0;
+}
+
+.form-row {
+  display: grid;
+  gap: 1rem;
 }
 
 .field label,
@@ -697,7 +655,9 @@ fieldset.field {
   gap: 0.6rem;
 }
 
-.form-actions { margin-top: 1rem; }
+.form-actions {
+  margin-top: 1rem;
+}
 
 .auth-card__footer {
   margin: 1.5rem 0 0;
@@ -749,13 +709,6 @@ fieldset.field {
   border-left-color: var(--success);
   background: var(--success-soft);
   color: var(--success);
-}
-
-.message--info {
-  border-color: #C6D5D2;
-  border-left-color: var(--brand-main);
-  background: #E9F0F2;
-  color: var(--brand-main);
 }
 
 .state {
@@ -1089,25 +1042,31 @@ fieldset.field {
 
 .footer__bottom p { margin: 0; }
 
-/* Wide layouts */
+/* Responsive layouts */
 @media (min-width: 560px) {
   .stats-grid { grid-template-columns: repeat(3, 1fr); }
-  .form-actions { flex-direction: row; }
+  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .footer__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (min-width: 700px) {
   .search-form {
-    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr) minmax(0, 1fr) auto;
     align-items: end;
+  }
+
+  .filter-form {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: end;
+  }
+
+  .filter-form .field--wide {
+    grid-column: span 2;
   }
 
   .field--actions {
     flex-direction: row;
     gap: 0.5rem;
-  }
-
-  .filter-form {
-    grid-template-columns: 2fr 1fr 1fr;
   }
 
   .item-grid {
@@ -1122,21 +1081,6 @@ fieldset.field {
 @media (min-width: 900px) {
   .band { padding: 4.5rem 0; }
 
-  .hero {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    gap: 3rem;
-  }
-
-  .hero__visual { min-height: 340px; }
-
-  .search-form {
-    grid-template-columns: 2fr 1fr 1fr auto;
-  }
-
-  .filter-form {
-    grid-template-columns: 2fr 1fr 1fr 1fr 1fr 1fr auto;
-  }
-
   .item-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -1146,14 +1090,24 @@ fieldset.field {
   }
 
   .footer__grid {
-    grid-template-columns: 1.7fr repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 760px) {
+  .header__inner {
+    min-height: 0;
+    gap: 0.5rem 0.75rem;
+  }
+
   .primary-nav { order: 3; width: 100%; }
 
-  .header-cta { margin-left: auto; }
+  .brand__name { font-size: 1.05rem; }
+
+  .header-cta {
+    min-height: 2.4rem;
+    padding: 0.45rem 0.8rem;
+  }
 
   .nav-dropdown__menu {
     left: 0;
