@@ -4,11 +4,16 @@ export const CATEGORIES = [
 ];
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const campusEmailPattern = /^[^\s@]+@(?:[a-z0-9-]+\.)*saiuniversity\.edu\.in$/i;
+const campusEmailMessage = 'Use your Sai University email ending in saiuniversity.edu.in';
 const datePattern = /^\d{4}-\d{2}-\d{2}$/;
 
 export function validateLogin(values) {
   const errors = {};
-  if (!emailPattern.test(values.email.trim())) errors.email = 'Enter a valid email address';
+  const email = values.email.trim();
+
+  if (!emailPattern.test(email)) errors.email = 'Enter a valid email address';
+  else if (!campusEmailPattern.test(email)) errors.email = campusEmailMessage;
   if (!values.password) errors.password = 'Enter your password';
   return errors;
 }

@@ -3,6 +3,14 @@ import jwt from 'jsonwebtoken';
 import User from '../models/User.js';
 import { config } from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
+import { CAMPUS_EMAIL_MESSAGE, isCampusEmail } from '../utils/campusEmail.js';
+
+function campusEmailOrThrow(value) {
+  if (!isCampusEmail(value)) {
+    throw new AppError(400, CAMPUS_EMAIL_MESSAGE, 'CAMPUS_EMAIL_REQUIRED');
+  }
+  return value.toLowerCase().trim();
+}
 
 function signToken(user) {
   return jwt.sign({ id: user._id, role: user.role }, config.jwtSecret, {
@@ -12,9 +20,10 @@ function signToken(user) {
 
 export async function register(req, res, next) {
   try {
-    const { name, email, password } = req.body;
+    const { name, password } = req.body;
+    const email = campusEmailOrThrow(req.body.email);
 
-    const exists = await User.exists({ email: email.toLowerCase().trim() });
+    const exists = await User.exists({ email });
     if (exists) {
       throw new AppError(409, 'An account with that email already exists', 'EMAIL_IN_USE');
     }
@@ -34,8 +43,9 @@ export async function register(req, res, next) {
 
 export async function login(req, res, next) {
   try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email: email.toLowerCase().trim() }).select('+password');
+    const { password } = req.body;
+    const email = campusEmailOrThrow(req.body.email);
+    const user = await User.findOne({ email }).select('+password');
 
     if (!user || !(await bcrypt.compare(password, user.password))) {
       throw new AppError(401, 'Email or password is incorrect', 'INVALID_CREDENTIALS');

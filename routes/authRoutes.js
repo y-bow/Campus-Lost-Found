@@ -4,6 +4,7 @@ import rateLimit from 'express-rate-limit';
 import * as auth from '../controllers/authController.js';
 import { protect } from '../middleware/auth.js';
 import { validate } from '../middleware/validate.js';
+import { CAMPUS_EMAIL_MESSAGE, CAMPUS_EMAIL_PATTERN } from '../utils/campusEmail.js';
 
 const router = Router();
 
@@ -29,14 +30,20 @@ const registerRules = [
     .trim()
     .isEmail().withMessage('Enter a valid email address')
     .isLength({ max: 120 })
-    .normalizeEmail(),
+    .normalizeEmail()
+    .matches(CAMPUS_EMAIL_PATTERN).withMessage(CAMPUS_EMAIL_MESSAGE),
   body('password')
     .isString().withMessage('Password must be text')
     .isLength({ min: 8, max: 128 }).withMessage('Password must be 8 to 128 characters')
 ];
 
 const loginRules = [
-  body('email').isString().trim().isEmail().withMessage('Enter a valid email address').normalizeEmail(),
+  body('email')
+    .isString().withMessage('Email must be text')
+    .trim()
+    .isEmail().withMessage('Enter a valid email address')
+    .normalizeEmail()
+    .matches(CAMPUS_EMAIL_PATTERN).withMessage(CAMPUS_EMAIL_MESSAGE),
   body('password').isString().notEmpty().withMessage('Password is required')
 ];
 
