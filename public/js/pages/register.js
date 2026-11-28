@@ -1,1 +1,1 @@
-location.replace(`login.html${location.search}`);
+location.replace(`/pages/login.html${location.search}`);
