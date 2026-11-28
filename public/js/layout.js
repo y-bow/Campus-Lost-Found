@@ -3,6 +3,12 @@ import { escapeHtml } from './ui.js';
 
 let listening = false;
 
+function closeDropdowns() {
+  document.querySelectorAll('.nav-dropdown[open]').forEach((dropdown) => {
+    dropdown.open = false;
+  });
+}
+
 function wordmark() {
   return `
     <span class="brand__wordmark">
@@ -117,6 +123,10 @@ export function renderLayout() {
 
   if (!listening) {
     window.addEventListener('session:changed', renderLayout);
+    window.addEventListener('scroll', closeDropdowns, { passive: true });
+    document.addEventListener('click', (event) => {
+      if (!event.target.closest('.nav-dropdown')) closeDropdowns();
+    });
     window.addEventListener('session:expired', () => {
       const banner = document.getElementById('session-banner');
       if (banner) {
