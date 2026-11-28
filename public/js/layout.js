@@ -1,6 +1,5 @@
 import { cachedUser, logout } from './auth.js';
 import { escapeHtml } from './ui.js';
-import { CATEGORIES } from './validators.js';
 
 let listening = false;
 
@@ -11,12 +10,6 @@ function wordmark() {
       <span class="brand__sub">Lost and Found</span>
     </span>
   `;
-}
-
-function categoryLinks() {
-  return CATEGORIES.map((category) => `
-    <a href="pages/browse.html?category=${encodeURIComponent(category)}">${escapeHtml(category.replace(/-/g, ' '))}</a>
-  `).join('');
 }
 
 function campusLinks(user) {
@@ -49,27 +42,10 @@ export function renderLayout() {
         <a class="brand" href="./" aria-label="Sai University Lost and Found home">${wordmark()}</a>
 
         <nav class="primary-nav" aria-label="Primary navigation">
-          <a href="./">Home</a>
+          <a href="pages/browse.html">Browse</a>
 
           <details class="nav-dropdown">
-            <summary>Browse</summary>
-            <div class="nav-dropdown__menu">
-              <a href="pages/browse.html">All reports</a>
-              <a href="pages/browse.html?type=lost">Lost items</a>
-              <a href="pages/browse.html?type=found">Found items</a>
-              <a href="pages/browse.html?status=open">Still open</a>
-            </div>
-          </details>
-
-          <details class="nav-dropdown">
-            <summary>Categories</summary>
-            <div class="nav-dropdown__menu nav-dropdown__menu--wide">
-              ${categoryLinks()}
-            </div>
-          </details>
-
-          <details class="nav-dropdown">
-            <summary>My Campus</summary>
+            <summary>Account</summary>
             <div class="nav-dropdown__menu">
               ${campusLinks(user)}
             </div>
@@ -83,6 +59,15 @@ export function renderLayout() {
     header.querySelector('[data-action="logout"]')?.addEventListener('click', () => {
       logout();
       location.href = '/';
+    });
+
+    header.querySelectorAll('.nav-dropdown').forEach((dropdown) => {
+      dropdown.addEventListener('toggle', () => {
+        if (!dropdown.open) return;
+        header.querySelectorAll('.nav-dropdown').forEach((other) => {
+          if (other !== dropdown) other.open = false;
+        });
+      });
     });
   }
 

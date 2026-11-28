@@ -207,20 +207,17 @@ a:hover {
   position: absolute;
   z-index: 20;
   top: calc(100% + 0.9rem);
-  left: -1rem;
+  right: -1rem;
   display: grid;
   gap: 0.55rem;
+  width: max-content;
   min-width: 210px;
+  max-width: calc(100vw - 2rem);
   padding: 1.1rem;
   border: 1px solid var(--line);
   border-top: 2px solid var(--brand-main);
   background: var(--surface);
   box-shadow: 0 12px 28px rgba(22, 35, 46, 0.1);
-}
-
-.nav-dropdown__menu--wide {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  min-width: 380px;
 }
 
 .nav-dropdown__note {
@@ -1158,10 +1155,8 @@ fieldset.field {
 
   .header-cta { margin-left: auto; }
 
-  .nav-dropdown__menu,
-  .nav-dropdown__menu--wide {
-    left: 0;
+  .nav-dropdown__menu {
+    right: 0;
     min-width: 200px;
-    grid-template-columns: 1fr;
   }
 }
