@@ -6,16 +6,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My dashboard | Sai University Lost and Found</title>
-    <script>
-      (function () {
-        var saved;
-        try { saved = localStorage.getItem('clf_theme'); } catch (error) {}
-        document.documentElement.dataset.theme =
-          saved === 'dark' || saved === 'light'
-            ? saved
-            : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      })();
-    </script>
+    <script src="js/theme-init.js"></script>
     <link rel="stylesheet" href="css/styles.css" />
     <script type="module" src="js/pages/dashboard.js"></script>
   </head>
