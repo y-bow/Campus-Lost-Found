@@ -23,7 +23,11 @@ export function applyTheme(theme) {
   document.documentElement.dataset.theme = resolved;
 
   document.querySelectorAll('[data-action="theme"]').forEach((button) => {
-    button.setAttribute('aria-pressed', String(resolved === 'dark'));
+    const isDark = resolved === 'dark';
+    const label = isDark ? 'Switch to light theme' : 'Switch to dark theme';
+    button.setAttribute('aria-pressed', String(isDark));
+    button.setAttribute('aria-label', label);
+    button.setAttribute('title', label);
   });
 }
 

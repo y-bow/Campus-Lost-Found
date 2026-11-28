@@ -6,10 +6,17 @@ let listening = false;
 
 initTheme();
 
-function themeToggle() {
+function themeButton() {
   return `
-    <div class="nav-dropdown__divider"></div>
-    <button class="nav-dropdown__button" type="button" data-action="theme" aria-pressed="false">Dark mode</button>
+    <button class="theme-toggle" type="button" data-action="theme" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+      <svg class="theme-toggle__icon theme-toggle__icon--moon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" />
+      </svg>
+      <svg class="theme-toggle__icon theme-toggle__icon--sun" viewBox="0 0 24 24" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </svg>
+    </button>
   `;
 }
 
@@ -33,7 +40,6 @@ function campusLinks(user) {
     return `
       <p class="nav-dropdown__note">Not signed in yet.</p>
       <a href="pages/login.html">Sign in or create account</a>
-      ${themeToggle()}
     `;
   }
 
@@ -43,7 +49,6 @@ function campusLinks(user) {
     <a href="pages/dashboard.html#my-claims-heading">My claims</a>
     ${user.role === 'admin' ? '<a href="pages/admin.html">Admin dashboard</a>' : ''}
     <button class="nav-dropdown__button" type="button" data-action="logout">Log out</button>
-    ${themeToggle()}
   `;
 }
 
@@ -68,6 +73,8 @@ export function renderLayout() {
             </div>
           </details>
         </nav>
+
+        ${themeButton()}
 
         <a class="header-cta" href="pages/report.html">Report an Item</a>
       </div>
