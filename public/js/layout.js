@@ -22,8 +22,7 @@ function campusLinks(user) {
   if (!user) {
     return `
       <p class="nav-dropdown__note">Not signed in yet.</p>
-      <a href="pages/login.html">Log in</a>
-      <a href="pages/register.html">Register</a>
+      <a href="pages/login.html">Sign in or create account</a>
     `;
   }
 

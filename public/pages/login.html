@@ -5,7 +5,7 @@
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Log in | Sai University Lost and Found</title>
+    <title>Sign in | Sai University Lost and Found</title>
     <link rel="stylesheet" href="css/styles.css" />
     <script type="module" src="js/pages/login.js"></script>
   </head>
@@ -15,9 +15,9 @@
 
     <main class="shell shell--form page-main">
       <div class="auth-card card">
-        <p class="section-label">Welcome back</p>
-        <h1>Log in</h1>
-        <p class="muted">Use your campus account to manage reports and claims.</p>
+        <p class="section-label">Campus access</p>
+        <h1>Sign in</h1>
+        <p class="muted">Use your campus email. If you are new here, we will create your account automatically.</p>
 
         <form id="login-form" novalidate>
           <div class="field">
@@ -28,13 +28,19 @@
           <div class="field">
             <label for="login-password">Password</label>
             <input id="login-password" name="password" type="password" autocomplete="current-password" required />
+            <p class="hint">At least 8 characters for a new account.</p>
             <p class="field-error" data-error-for="password" hidden></p>
           </div>
+          <div class="field">
+            <label for="login-name">Full name <span class="muted">(new accounts only)</span></label>
+            <input id="login-name" name="name" type="text" autocomplete="name" />
+            <p class="field-error" data-error-for="name" hidden></p>
+          </div>
           <div id="login-message" class="message" hidden></div>
-          <button class="button button--primary button--full" type="submit">Log in</button>
+          <button class="button button--primary button--full" type="submit">Sign in or create account</button>
         </form>
 
-        <p class="auth-card__footer">No account yet? <a href="pages/register.html">Register here</a>.</p>
+        <p class="auth-card__footer">Existing account? We will sign you in. New email? We will set up your account.</p>
       </div>
     </main>
 

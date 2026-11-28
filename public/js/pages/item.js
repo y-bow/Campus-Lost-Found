@@ -66,7 +66,7 @@ async function prepareClaim(item) {
   const user = cachedUser();
 
   if (!user) {
-    claimIntro.innerHTML = 'You need to <a href="pages/login.html">log in</a> before you can claim an item.';
+    claimIntro.innerHTML = 'You need to <a href="pages/login.html">sign in</a> before you can claim an item.';
     claimForm.hidden = true;
     return;
   }
