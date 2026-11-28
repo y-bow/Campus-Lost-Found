@@ -207,7 +207,7 @@ a:hover {
   position: absolute;
   z-index: 20;
   top: calc(100% + 0.9rem);
-  right: -1rem;
+  left: -1rem;
   display: grid;
   gap: 0.55rem;
   width: max-content;
@@ -1156,7 +1156,7 @@ fieldset.field {
   .header-cta { margin-left: auto; }
 
   .nav-dropdown__menu {
-    right: 0;
+    left: 0;
     min-width: 200px;
   }
 }
