@@ -1,0 +1,414 @@
+{
+  "info": {
+    "name": "Campus Lost and Found API Tests",
+    "description": "Postman collection for the Campus Lost and Found Portal. Run requests in order. Generated test users and the test item are cleaned up by the final request; test users are removed separately after the run.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const stamp = Date.now();",
+          "if (!pm.environment.get('testEmail')) pm.environment.set('testEmail', 'postman-a-' + stamp + '@scds.saiuniversity.edu.in');",
+          "if (!pm.environment.get('altEmail')) pm.environment.set('altEmail', 'postman-b-' + stamp + '@scds.saiuniversity.edu.in');",
+          "if (!pm.environment.get('itemTitle')) pm.environment.set('itemTitle', 'PostmanTestUmbrella-' + stamp);"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "01 - Register user A succeeds",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('01 status is 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('01 response has token', function () { const body = pm.response.json(); pm.expect(body.success).to.equal(true); pm.expect(body.data.token).to.be.a('string'); pm.environment.set('token', body.data.token); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Student A\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "02 - Duplicate email is rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('02 status is 409', function () { pm.response.to.have.status(409); });",
+              "pm.test('02 code is EMAIL_IN_USE', function () { pm.expect(pm.response.json().error.code).to.equal('EMAIL_IN_USE'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Student A\",\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "03 - Login user A succeeds",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('03 status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('03 response has token', function () { const body = pm.response.json(); pm.expect(body.success).to.equal(true); pm.environment.set('token', body.data.token); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "04 - Wrong password is rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('04 status is 401', function () { pm.response.to.have.status(401); });",
+              "pm.test('04 code is INVALID_CREDENTIALS', function () { pm.expect(pm.response.json().error.code).to.equal('INVALID_CREDENTIALS'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{testEmail}}\",\n  \"password\": \"DefinitelyWrongPassword123\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "05 - Non-campus email is rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('05 status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('05 code is VALIDATION_ERROR', function () { pm.expect(pm.response.json().error.code).to.equal('VALIDATION_ERROR'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"outsider@example.com\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "06 - Create item as user A",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('06 status is 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('06 response has item id', function () { const body = pm.response.json(); pm.expect(body.data.item._id).to.be.a('string'); pm.environment.set('itemId', body.data.item._id); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"{{itemTitle}}\",\n  \"category\": \"electronics\",\n  \"description\": \"A test umbrella created by the Postman collection.\",\n  \"location\": \"AB2 reception\",\n  \"date\": \"2026-11-20\",\n  \"type\": \"lost\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/items"
+      }
+    },
+    {
+      "name": "07 - Search and filter items",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('07 status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('07 returns matching items', function () { const body = pm.response.json(); pm.expect(body.data.items).to.be.an('array'); pm.expect(body.data.items.length).to.be.above(0); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/items?q={{itemTitle}}&category=electronics&type=lost&limit=5"
+      }
+    },
+    {
+      "name": "08 - Retrieve one item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('08 status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('08 item has owner details', function () { const item = pm.response.json().data.item; pm.expect(item._id).to.equal(pm.environment.get('itemId')); pm.expect(item.owner.name).to.be.a('string'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": "{{baseUrl}}/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "09 - Update item as owner",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('09 status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('09 title was updated', function () { const item = pm.response.json().data.item; pm.expect(item.title).to.equal(pm.environment.get('itemTitle') + ' Updated'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"{{itemTitle}} Updated\",\n  \"category\": \"electronics\",\n  \"description\": \"An updated test umbrella created by the Postman collection.\",\n  \"location\": \"AB2 reception\",\n  \"type\": \"lost\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "10 - Register user B",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('10 status is 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('10 response has token', function () { const body = pm.response.json(); pm.expect(body.data.token).to.be.a('string'); pm.environment.set('altToken', body.data.token); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Postman Student B\",\n  \"email\": \"{{altEmail}}\",\n  \"password\": \"{{password}}\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/auth/register"
+      }
+    },
+    {
+      "name": "11 - Unauthorized edit is forbidden",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('11 status is 403', function () { pm.response.to.have.status(403); });",
+              "pm.test('11 code is FORBIDDEN', function () { pm.expect(pm.response.json().error.code).to.equal('FORBIDDEN'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{altToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Unauthorized edit attempt\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/items/{{itemId}}"
+      }
+    },
+    {
+      "name": "12 - Submit claim as user B",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('12 status is 201', function () { pm.response.to.have.status(201); });",
+              "pm.test('12 response has claim id', function () { const body = pm.response.json(); pm.expect(body.data.claim._id).to.be.a('string'); pm.environment.set('claimId', body.data.claim._id); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{altToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"message\": \"This is my umbrella. I lost it near the AB2 reception yesterday.\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/items/{{itemId}}/claims"
+      }
+    },
+    {
+      "name": "13 - Approve claim as owner",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('13 status is 200', function () { pm.response.to.have.status(200); });",
+              "pm.test('13 item is resolved', function () { const body = pm.response.json(); pm.expect(body.data.claim.status).to.equal('approved'); pm.expect(body.data.item.status).to.equal('resolved'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "PATCH",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"approved\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/claims/{{claimId}}/status"
+      }
+    },
+    {
+      "name": "14 - Invalid item input is rejected",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('14 status is 422', function () { pm.response.to.have.status(422); });",
+              "pm.test('14 code is VALIDATION_ERROR', function () { pm.expect(pm.response.json().error.code).to.equal('VALIDATION_ERROR'); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"a\",\n  \"category\": \"not-real\",\n  \"description\": \"short\",\n  \"location\": \"x\",\n  \"date\": \"not-a-date\",\n  \"type\": \"lost\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "{{baseUrl}}/items"
+      }
+    },
+    {
+      "name": "15 - Cleanup test item",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('15 status is 200', function () { pm.response.to.have.status(200); });"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{baseUrl}}/items/{{itemId}}"
+      }
+    }
+  ]
+}

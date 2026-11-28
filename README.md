@@ -52,17 +52,19 @@ You need Node.js 18 or newer and a MongoDB database. A local MongoDB install wor
 
    This clears the existing users, items and claims first, then creates a fresh set. Log in again afterwards because old tokens will no longer match any user.
 
-### Seeded logins
+### Local seed logins
+
+These credentials are only for a fresh local database. Do not run the seed script against the deployed database because it clears existing users, items and claims.
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@campus.edu` | `Admin@12345` |
-| User | `aarav@campus.edu` | `Student@123` |
-| User | `meera@campus.edu` | `Student@123` |
-| User | `rohan@campus.edu` | `Student@123` |
-| User | `sneha@campus.edu` | `Student@123` |
+| Admin | `admin@saiuniversity.edu.in` | `Admin@12345` |
+| User | `aarav@scds.saiuniversity.edu.in` | `Student@123` |
+| User | `meera@scds.saiuniversity.edu.in` | `Student@123` |
+| User | `rohan@scds.saiuniversity.edu.in` | `Student@123` |
+| User | `sneha@scds.saiuniversity.edu.in` | `Student@123` |
 
-The seed creates 14 items across several categories and campus locations, plus claims in pending, approved and rejected states.
+The seed creates 24 items across several categories and campus locations, plus claims in pending, approved and rejected states.
 
 ## Environment variables
 
@@ -107,6 +109,7 @@ Auth is "token" when an `Authorization: Bearer <token>` header is required. "Adm
 | POST | `/api/auth/register` | None | Create a new user account and return a token. |
 | POST | `/api/auth/login` | None | Log in with email and password and return a token. |
 | GET | `/api/auth/me` | Token | Get the currently logged-in user. |
+| PATCH | `/api/auth/me` | Token | Update the current user's display name. |
 | GET | `/api/items` | None | List items with search, filters, sorting and pagination. |
 | GET | `/api/items/duplicates/check` | None | Find existing reports similar to a draft report. |
 | GET | `/api/items/mine` | Token | List the current user's own listings. |
@@ -151,7 +154,7 @@ Approving a claim marks its item resolved and rejects other pending claims on it
    - Start command: `npm start`
 4. Add the environment variables from `.env.example` in Render's Environment section. Set `MONGODB_URI` to your Atlas string, generate a strong `JWT_SECRET`, set `NODE_ENV` to `production`, and set `CLIENT_URL` to your Render service URL. Add your Cloudinary values if you want photos to work.
 5. Render supplies `PORT` automatically. The server reads it from the environment, so nothing needs changing in the code.
-6. Once the service is live, run `npm run seed` once against the same Atlas database — either locally with the same `MONGODB_URI`, or from Render's Shell tab. That gives you the admin login listed above.
+6. The deployed database already contains sample items and an admin account. Do not run `npm run seed` against production; it clears existing users, items and claims. The seed command is only for a fresh local database.
 
 Render's free plan puts services to sleep when idle, so the first request after a pause can take a few seconds.
 
@@ -159,17 +162,33 @@ Render's free plan puts services to sleep when idle, so the first request after 
 
 If you publish only the `public/` folder as a Render Static Site (publish directory `public`, no build command), the home and browse pages automatically fall back to `public/seed/seed_data.json` when `/api/items` is unavailable. Accounts, reporting and claims are disabled in that mode. Add `?static=1` to any page URL to force this mode even when a backend exists.
 
-## Suggested Postman test cases
+## Postman API tests
 
-Run these in order, storing `token` from the login response as a collection variable and using `{{token}}` in the Authorization header.
+The `postman/` folder contains a ready-to-import Postman collection and environment:
 
-1. **Register succeeds** — `POST /api/auth/register` with a name, unused email and 8-character password. Expect `201` and a token.
-2. **Duplicate email is rejected** — repeat case 1 with the same email. Expect `409` and code `EMAIL_IN_USE`.
-3. **Login succeeds** — `POST /api/auth/login` with those credentials. Expect `200` and a token. Save it.
-4. **Wrong password is rejected** — `POST /api/auth/login` with an incorrect password. Expect `401`.
-5. **Retrieve and search items** — `GET /api/items?q=laptop&category=electronics&limit=5`. Expect `200` with only matching items.
-6. **Retrieve one item** — `GET /api/items/:id` using an id from case 5. Expect `200` and owner details.
-7. **Create item without a token** — `POST /api/items` with valid fields but no Authorization header. Expect `401`.
-8. **Invalid item input** — `POST /api/items` with a token, a one-letter title and `category: "not-real"`. Expect `422` with field details.
-9. **Unauthorized edit** — create an item as one user, then `PATCH /api/items/:id` with a second user's token. Expect `403`.
-10. **Submit and decide on a claim** — `POST /api/items/:id/claims` as a user who does not own the item (expect `201`), then `PATCH /api/claims/:id/status` with the owner's token and `{"status":"approved"}` (expect `200` and the item marked resolved).
+- `postman/Campus-Lost-Found.postman_collection.json`
+- `postman/Campus-Lost-Found.postman_environment.json`
+
+How to run:
+
+1. Import both files into Postman.
+2. Select the **Campus Lost and Found - Postman** environment.
+3. Leave `testEmail`, `altEmail`, `itemTitle`, `itemId`, `claimId`, `token` and `altToken` blank. The collection generates unique campus emails and a unique item title on the first run.
+4. Run the requests in order from **01** to **15**. Every request has assertions, so the Postman Runner shows pass/fail results.
+5. Save the run result or a screenshot in `postman/API_TEST_RESULTS.md`.
+6. The final request deletes the test item. Remove the generated test users from the database after capturing the results.
+
+The collection covers register, duplicate email, login, wrong password, non-campus email rejection, item creation, search and filters, single item retrieval, owner update, second user registration, unauthorized edit, claim submission, claim approval, invalid item input, and cleanup.
+
+Postman's CLI can also run the same collection:
+
+```
+npx newman run postman/Campus-Lost-Found.postman_collection.json \
+  -e postman/Campus-Lost-Found.postman_environment.json \
+  --reporters cli,json \
+  --reporter-json-export postman/newman-results.json
+```
+
+## AI assistance
+
+AI assistance was used during development for debugging, UI refinement, and documentation. All generated code was reviewed and understood by the project owner before submission.

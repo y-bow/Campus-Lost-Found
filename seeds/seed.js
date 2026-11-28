@@ -41,11 +41,11 @@ async function seed() {
     const adminHash = await bcrypt.hash('Admin@12345', 12);
 
     const [admin, aarav, meera, rohan, sneha] = await User.create([
-      { name: 'Campus Admin', email: 'admin@campus.edu', password: adminHash, role: 'admin' },
-      { name: 'Aarav Sharma', email: 'aarav@campus.edu', password: studentHash },
-      { name: 'Meera Iyer', email: 'meera@campus.edu', password: studentHash },
-      { name: 'Rohan Das', email: 'rohan@campus.edu', password: studentHash },
-      { name: 'Sneha Kulkarni', email: 'sneha@campus.edu', password: studentHash }
+      { name: 'Campus Admin', email: 'admin@saiuniversity.edu.in', password: adminHash, role: 'admin' },
+      { name: 'Aarav Sharma', email: 'aarav@scds.saiuniversity.edu.in', password: studentHash },
+      { name: 'Meera Iyer', email: 'meera@scds.saiuniversity.edu.in', password: studentHash },
+      { name: 'Rohan Das', email: 'rohan@scds.saiuniversity.edu.in', password: studentHash },
+      { name: 'Sneha Kulkarni', email: 'sneha@scds.saiuniversity.edu.in', password: studentHash }
     ]);
 
     const students = [aarav, meera, rohan, sneha];
