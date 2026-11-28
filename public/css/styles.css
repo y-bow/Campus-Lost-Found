@@ -135,14 +135,6 @@ a:hover {
 
 .brand:hover { color: var(--brand-dark); }
 
-.brand__logo {
-  display: block;
-  width: auto;
-  height: 48px;
-  max-width: 300px;
-  object-fit: contain;
-}
-
 .brand__wordmark {
   display: flex;
   flex-direction: column;
@@ -299,14 +291,6 @@ a:hover {
   background: var(--surface);
 }
 
-.band--muted {
-  background: #F1F4F2;
-}
-
-.band--locations {
-  background: var(--surface);
-}
-
 .band__intro {
   max-width: 44rem;
   margin-bottom: 2rem;
@@ -372,14 +356,6 @@ a:hover {
   border-bottom: 0;
 }
 
-.hero__photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 .hero__caption {
   position: absolute;
   right: 0;
@@ -396,30 +372,6 @@ a:hover {
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-}
-
-/* Categories */
-.category-grid {
-  display: grid;
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-}
-
-.category-tile {
-  padding: 1.5rem;
-  background: var(--surface);
-}
-
-.category-tile h3 {
-  margin-bottom: 0.5rem;
-  font-size: 1.2rem;
-}
-
-.category-tile p {
-  margin-bottom: 1rem;
-  color: var(--text-muted);
-  font-size: 0.9rem;
 }
 
 /* Item grid */
@@ -529,33 +481,6 @@ a:hover {
   border-color: #E5C8C4;
   background: var(--danger-soft);
   color: var(--danger);
-}
-
-/* Campus locations list */
-.location-list {
-  margin: 0;
-  padding: 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
-
-.location-list li {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.15rem 1rem;
-  align-items: baseline;
-  justify-content: space-between;
-  padding: 0.85rem 0.2rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.location-list a {
-  font-weight: 600;
-}
-
-.location-list span {
-  color: var(--text-muted);
-  font-size: 0.85rem;
 }
 
 /* Inner page headings */
@@ -1153,14 +1078,6 @@ fieldset.field {
   text-underline-offset: 3px;
 }
 
-.footer__small {
-  font-size: 0.78rem;
-}
-
-.footer__placeholder {
-  border-bottom: 1px dotted var(--footer-text);
-}
-
 .footer__bottom {
   display: flex;
   flex-wrap: wrap;
@@ -1177,7 +1094,6 @@ fieldset.field {
 
 /* Wide layouts */
 @media (min-width: 560px) {
-  .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .stats-grid { grid-template-columns: repeat(3, 1fr); }
   .form-actions { flex-direction: row; }
 }
@@ -1233,13 +1149,7 @@ fieldset.field {
   }
 
   .footer__grid {
-    grid-template-columns: 1.7fr repeat(4, 1fr);
-  }
-}
-
-@media (min-width: 1000px) {
-  .category-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 1.7fr repeat(2, 1fr);
   }
 }
 

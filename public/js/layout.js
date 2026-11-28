@@ -2,7 +2,6 @@ import { cachedUser, logout } from './auth.js';
 import { escapeHtml } from './ui.js';
 import { CATEGORIES } from './validators.js';
 
-const LOGO_FILE = 'assets/images/sai-university-logo.png';
 let listening = false;
 
 function wordmark() {
@@ -12,32 +11,6 @@ function wordmark() {
       <span class="brand__sub">Lost and Found</span>
     </span>
   `;
-}
-
-function attachLogo(header) {
-  if (!LOGO_FILE) return;
-
-  const link = header.querySelector('.brand');
-  const fallback = link.querySelector('.brand__wordmark');
-  const logo = document.createElement('img');
-
-  logo.className = 'brand__logo';
-  logo.alt = 'Sai University';
-  logo.hidden = true;
-
-  logo.addEventListener('load', () => {
-    if (!document.contains(logo)) return;
-    logo.hidden = false;
-    if (fallback) fallback.hidden = true;
-  });
-
-  logo.addEventListener('error', () => {
-    logo.hidden = true;
-    if (fallback) fallback.hidden = false;
-  });
-
-  logo.src = LOGO_FILE;
-  link.appendChild(logo);
 }
 
 function categoryLinks() {
@@ -107,8 +80,6 @@ export function renderLayout() {
       </div>
     `;
 
-    attachLogo(header);
-
     header.querySelector('[data-action="logout"]')?.addEventListener('click', () => {
       logout();
       location.href = '/';
@@ -128,9 +99,6 @@ export function renderLayout() {
             Tamil Nadu 603104
           </address>
           <p>General enquiry: <a href="tel:04471437200">044 7143 7200</a></p>
-          <p>Lost and found:
-            <span class="footer__placeholder" title="Domain to be confirmed">lostandfound@[domain to be confirmed]</span>
-          </p>
         </div>
 
         <div class="footer__column">
@@ -151,26 +119,6 @@ export function renderLayout() {
             <li><a href="pages/report.html">Report an item</a></li>
             <li><a href="pages/dashboard.html">Dashboard</a></li>
             <li><a href="pages/admin.html">Admin</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__column">
-          <h3>Connect</h3>
-          <ul class="footer__small">
-            <li><a href="#" title="URL to be confirmed">LinkedIn</a></li>
-            <li><a href="#" title="URL to be confirmed">Instagram</a></li>
-            <li><a href="#" title="URL to be confirmed">Facebook</a></li>
-            <li><a href="#" title="URL to be confirmed">YouTube</a></li>
-          </ul>
-        </div>
-
-        <div class="footer__column">
-          <h3>Policies</h3>
-          <ul class="footer__small">
-            <li><a href="#" title="URL to be confirmed">Privacy policy</a></li>
-            <li><a href="#" title="URL to be confirmed">Terms of use</a></li>
-            <li><a href="#" title="URL to be confirmed">Student conduct</a></li>
-            <li><a href="#" title="URL to be confirmed">Accessibility</a></li>
           </ul>
         </div>
       </div>

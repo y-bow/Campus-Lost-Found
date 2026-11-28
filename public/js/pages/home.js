@@ -3,16 +3,7 @@ import { renderLayout } from '../layout.js';
 import { CATEGORIES } from '../validators.js';
 import { escapeHtml, itemCard, showState } from '../ui.js';
 
-const HERO_FILE = 'assets/images/campus-hero.jpg';
-
 renderLayout();
-
-const heroPhoto = document.querySelector('.hero__photo');
-if (heroPhoto && HERO_FILE) {
-  heroPhoto.addEventListener('load', () => { heroPhoto.hidden = false; });
-  heroPhoto.addEventListener('error', () => { heroPhoto.hidden = true; });
-  heroPhoto.src = HERO_FILE;
-}
 
 const form = document.getElementById('home-search');
 const grid = document.getElementById('home-grid');
