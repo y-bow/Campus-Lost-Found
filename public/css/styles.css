@@ -335,6 +335,37 @@ a:hover {
 :root[data-theme="dark"] .theme-toggle__icon--moon { display: none; }
 :root[data-theme="dark"] .theme-toggle__icon--sun { display: block; }
 
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.2rem;
+  height: 2.2rem;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  border-color: var(--brand-main);
+  background: var(--surface-hover);
+  color: var(--brand-main);
+}
+
+.icon-button svg {
+  width: 1rem;
+  height: 1rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -828,6 +859,14 @@ fieldset.field {
 
 .detail__body { padding: 1.5rem; }
 
+.detail__heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
 .detail__description {
   margin: 1rem 0 1.5rem;
   white-space: pre-wrap;
@@ -852,6 +891,21 @@ fieldset.field {
 .detail__facts dd {
   margin: 0.2rem 0 0;
 }
+
+.detail__edit-panel {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.detail__edit-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.detail__edit-form .muted { margin: -0.5rem 0 0; }
+
+.detail__edit-form fieldset { margin: 0; }
 
 /* Duplicate alert */
 .duplicate-panel {
@@ -905,6 +959,14 @@ fieldset.field {
   display: grid;
   gap: 0.85rem;
 }
+
+.claim-panel { padding: 1.5rem; }
+
+.claim-panel h2 { margin-bottom: 0.4rem; }
+
+.claim-panel .muted { margin-bottom: 1rem; }
+
+.profile-form { max-width: 32rem; }
 
 .claim-card { padding: 1.1rem; }
 
@@ -960,7 +1022,8 @@ fieldset.field {
 
 .table__actions {
   display: flex;
-  gap: 0.85rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.85rem;
   white-space: nowrap;
 }
 
@@ -1216,6 +1279,8 @@ fieldset.field {
     min-width: 200px;
     transform: translateX(-50%);
   }
+
+  .claim-panel { padding: 1.1rem; }
 }
 
 @media (max-width: 380px) {

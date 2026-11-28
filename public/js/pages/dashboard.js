@@ -1,9 +1,10 @@
 import { api } from '../api.js';
-import { requireAuth } from '../auth.js';
+import { requireAuth, updateName } from '../auth.js';
 import { renderLayout } from '../layout.js';
+import { hasErrors, validateName } from '../validators.js';
 import {
   badge, clearMessage, confirmAction, escapeHtml,
-  formatDate, showMessage, showState
+  formatDate, showFormErrors, showMessage, showState
 } from '../ui.js';
 
 renderLayout();
@@ -14,6 +15,34 @@ const message = document.getElementById('dashboard-message');
 const listings = document.getElementById('listings-container');
 const incoming = document.getElementById('incoming-container');
 const myClaims = document.getElementById('my-claims-container');
+const profileForm = document.getElementById('profile-form');
+const profileName = document.getElementById('profile-name');
+const profileSubmit = document.getElementById('profile-submit');
+
+profileName.value = user.name;
+
+profileForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  clearMessage(message);
+
+  const nameError = validateName(profileName.value);
+  const errors = nameError ? { name: nameError } : {};
+  showFormErrors(profileForm, errors);
+  if (hasErrors(errors)) return;
+
+  profileSubmit.disabled = true;
+  profileSubmit.textContent = 'Saving...';
+
+  try {
+    await updateName(profileName.value.trim());
+    showMessage(message, 'success', 'Your display name has been updated.');
+  } catch (error) {
+    showMessage(message, 'error', error.message);
+  } finally {
+    profileSubmit.disabled = false;
+    profileSubmit.textContent = 'Save name';
+  }
+});
 
 async function load() {
   for (const container of [listings, incoming, myClaims]) {
@@ -63,7 +92,7 @@ function renderListings(items) {
               <td>${badge(item.status)}</td>
               <td>${formatDate(item.date)}</td>
               <td class="table__actions">
-                <a href="pages/report.html?edit=${encodeURIComponent(item._id)}">Edit</a>
+                <a class="link-button" href="pages/item.html?id=${encodeURIComponent(item._id)}&amp;edit=1">Edit</a>
                 <button class="link-button link-button--danger" type="button" data-delete-item="${item._id}">Delete</button>
               </td>
             </tr>

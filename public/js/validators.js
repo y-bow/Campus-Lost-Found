@@ -18,11 +18,17 @@ export function validateLogin(values) {
   return errors;
 }
 
+export function validateName(value) {
+  const name = value.trim();
+  if (name.length < 2 || name.length > 60) return 'Name must be 2 to 60 characters';
+  return null;
+}
+
 export function validateRegister(values) {
   const errors = validateLogin(values);
-  const name = values.name.trim();
+  const nameError = validateName(values.name);
 
-  if (name.length < 2 || name.length > 60) errors.name = 'Name must be 2 to 60 characters';
+  if (nameError) errors.name = nameError;
   if (values.password.length < 8 || values.password.length > 128) {
     errors.password = 'Password must be 8 to 128 characters';
   }
@@ -66,7 +72,7 @@ export function validateClaim(message) {
 }
 
 export function validateImage(file) {
-  if (!file) return null;
+  if (!file || !file.name || file.size === 0) return null;
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
     return 'Only JPG, PNG and WEBP images are allowed';
   }

@@ -69,3 +69,22 @@ export async function getMe(req, res) {
     data: { user: req.user }
   });
 }
+
+export async function updateMe(req, res, next) {
+  try {
+    const user = await User.findById(req.user._id);
+    if (!user) {
+      throw new AppError(404, 'Account not found', 'NOT_FOUND');
+    }
+
+    user.name = req.body.name.trim();
+    await user.save();
+
+    res.status(200).json({
+      success: true,
+      data: { user }
+    });
+  } catch (error) {
+    next(error);
+  }
+}

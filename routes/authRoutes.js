@@ -19,12 +19,14 @@ const authLimiter = rateLimit({
   }
 });
 
+const nameRule = () => body('name')
+  .isString().withMessage('Name must be text')
+  .trim()
+  .isLength({ min: 2, max: 60 }).withMessage('Name must be 2 to 60 characters')
+  .escape();
+
 const registerRules = [
-  body('name')
-    .isString().withMessage('Name must be text')
-    .trim()
-    .isLength({ min: 2, max: 60 }).withMessage('Name must be 2 to 60 characters')
-    .escape(),
+  nameRule(),
   body('email')
     .isString().withMessage('Email must be text')
     .trim()
@@ -50,5 +52,6 @@ const loginRules = [
 router.post('/register', authLimiter, registerRules, validate, auth.register);
 router.post('/login', authLimiter, loginRules, validate, auth.login);
 router.get('/me', protect, auth.getMe);
+router.patch('/me', protect, nameRule(), validate, auth.updateMe);
 
 export default router;

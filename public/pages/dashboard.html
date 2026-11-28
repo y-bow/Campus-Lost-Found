@@ -26,6 +26,23 @@
 
       <div id="dashboard-message" class="message" hidden></div>
 
+      <section class="section" aria-labelledby="profile-heading">
+        <div class="section__heading">
+          <h2 id="profile-heading">Your profile</h2>
+          <p class="muted">This is the name shown on your reports and claims.</p>
+        </div>
+        <form id="profile-form" class="card form-card profile-form" novalidate>
+          <div class="field">
+            <label for="profile-name">Display name</label>
+            <input id="profile-name" name="name" type="text" minlength="2" maxlength="60" required />
+            <p class="field-error" data-error-for="name" hidden></p>
+          </div>
+          <div class="form-actions">
+            <button class="button button--primary button--small" type="submit" id="profile-submit">Save name</button>
+          </div>
+        </form>
+      </section>
+
       <section class="section" aria-labelledby="listings-heading">
         <div class="section__heading">
           <h2 id="listings-heading">My listings</h2>

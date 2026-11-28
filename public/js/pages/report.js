@@ -12,6 +12,7 @@ const form = document.getElementById('report-form');
 const box = document.getElementById('report-message');
 const loading = document.getElementById('report-loading');
 const heading = document.getElementById('report-heading');
+const label = document.getElementById('report-label');
 const submit = document.getElementById('report-submit');
 const categorySelect = document.getElementById('report-category');
 const dateInput = document.getElementById('report-date');
@@ -34,6 +35,7 @@ for (const name of ['title', 'description', 'location', 'date', 'category']) {
 }
 
 if (editId) {
+  label.textContent = 'Edit report';
   heading.textContent = 'Edit your report';
   submit.textContent = 'Save changes';
   await loadForEdit();
@@ -42,10 +44,16 @@ if (editId) {
 async function loadForEdit() {
   loading.hidden = false;
   form.hidden = true;
+  let canEdit = false;
 
   try {
     const data = await api.get(`/items/${encodeURIComponent(editId)}`);
     const item = data.data.item;
+    const isOwner = user.role === 'admin'
+      || item.owner?._id === user._id
+      || item.owner === user._id;
+
+    if (!isOwner) throw new Error('You can only edit your own reports.');
 
     form.elements.title.value = item.title;
     form.elements.category.value = item.category;
@@ -53,12 +61,13 @@ async function loadForEdit() {
     form.elements.location.value = item.location;
     form.elements.date.value = new Date(item.date).toISOString().slice(0, 10);
     form.querySelector(`input[name="type"][value="${item.type}"]`).checked = true;
+    canEdit = true;
   } catch (error) {
     showMessage(box, 'error', error.message);
   } finally {
     loading.hidden = true;
-    form.hidden = false;
-    scheduleDuplicateCheck();
+    form.hidden = !canEdit;
+    if (canEdit) scheduleDuplicateCheck();
   }
 }
 

@@ -19,6 +19,13 @@ export async function register(name, email, password) {
   return data.data.user;
 }
 
+export async function updateName(name) {
+  const data = await api.patch('/auth/me', { name });
+  setUser(data.data.user);
+  window.dispatchEvent(new CustomEvent('session:changed'));
+  return data.data.user;
+}
+
 export function logout() {
   clearSession();
   window.dispatchEvent(new CustomEvent('session:changed'));

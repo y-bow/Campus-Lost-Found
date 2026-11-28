@@ -46,6 +46,7 @@ function campusLinks(user) {
   return `
     <p class="nav-dropdown__note">Signed in as ${escapeHtml(user.name)}</p>
     <a href="pages/dashboard.html">My dashboard</a>
+    <a href="pages/dashboard.html#profile-heading">Edit name</a>
     <a href="pages/dashboard.html#my-claims-heading">My claims</a>
     ${user.role === 'admin' ? '<a href="pages/admin.html">Admin dashboard</a>' : ''}
     <button class="nav-dropdown__button" type="button" data-action="logout">Log out</button>
